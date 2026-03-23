@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Технические работы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0c0e;
+            font-family: 'SF Mono', 'Roboto Mono', 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e0e0e0;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Контейнер для шестерёнок */
+        .gears-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .gear {
+            position: absolute;
+            background: radial-gradient(circle at 30% 35%, rgba(30,35,40,0.25), rgba(10,12,14,0.4));
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px rgba(80,90,100,0.3), inset 0 0 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(1px);
+            animation: rotateGear linear infinite;
+            will-change: transform;
+        }
+
+        /* Зубья шестерёнок через псевдоэлементы */
+        .gear::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(30,35,40,0.2) 0%, rgba(20,25,30,0.4) 100%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+        }
+
+        .gear::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30%;
+            height: 30%;
+            background: #2a2e32;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 6px rgba(0,0,0,0.6);
+        }
+
+        /* Зубья (создаём через background-радиальный градиент для реализма) */
+        .gear-teeth {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: repeating-radial-gradient(circle at 50% 50%, 
+                transparent 0px, 
+                transparent 12%, 
+                rgba(100,110,120,0.5) 12.5%, 
+                rgba(100,110,120,0.5) 13.5%,
+                transparent 14%);
+            background-size: 100% 100%;
+        }
+
+        @keyframes rotateGear {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Разные размеры и скорости */
+        .gear1 {
+            width: 180px;
+            height: 180px;
+            top: 5%;
+            left: -60px;
+            animation-duration: 35s;
+        }
+        .gear2 {
+            width: 280px;
+            height: 280px;
+            bottom: -80px;
+            right: -100px;
+            animation-duration: 45s;
+            animation-direction: reverse;
+        }
+        .gear3 {
+            width: 140px;
+            height: 140px;
+            top: 40%;
+            right: 10%;
+            animation-duration: 28s;
+        }
+        .gear4 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            left: -40px;
+            animation-duration: 38s;
+            animation-direction: reverse;
+        }
+        .gear5 {
+            width: 100px;
+            height: 100px;
+            top: 70%;
+            right: 25%;
+            animation-duration: 22s;
+        }
+        .gear6 {
+            width: 160px;
+            height: 160px;
+            top: 15%;
+            left: 70%;
+            animation-duration: 32s;
+        }
+
+        /* Основная карточка */
+        .maintenance-card {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            width: 100%;
+            background: #111314;
+            border: 1px solid #2a2e32;
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.03);
+            backdrop-filter: blur(3px);
+        }
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #2a2e32;
+        }
+
+        .status-light {
+            width: 12px;
+            height: 12px;
+            background-color: #d44c2f;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #d44c2f;
+            animation: pulse 1.5s infinite ease;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .status-text {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #b0b3b8;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            margin-bottom: 1rem;
+            color: #f0f0f0;
+        }
+
+        .message {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #c0c3c9;
+            margin-bottom: 1.5rem;
+        }
+
+        .secondary {
+            font-size: 0.85rem;
+            color: #8e9198;
+            margin-bottom: 1rem;
+        }
+
+        .tech-block {
+            background: #080a0c;
+            border-left: 3px solid #d44c2f;
+            padding: 1rem 1.2rem;
+            margin: 1.8rem 0;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #b0b3b8;
+            border-radius: 8px;
+        }
+
+        .tech-block p {
+            margin-bottom: 0.3rem;
+        }
+
+        .code-line {
+            color: #8e9198;
+            font-size: 0.75rem;
+            margin-top: 0.8rem;
+            letter-spacing: -0.2px;
+        }
+
+        /* Прогресс-бар */
+        .progress {
+            margin: 1.8rem 0 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #2a2e32;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 100%;
+            height: 100%;
+            background: #d44c2f;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.15) 0px,
+                rgba(255, 255, 255, 0.15) 20px,
+                rgba(0, 0, 0, 0.1) 20px,
+                rgba(0, 0, 0, 0.1) 40px
+            );
+            animation: scanMove 1.5s linear infinite;
+        }
+
+        @keyframes scanMove {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .action {
+            margin-top: 2rem;
+            display: inline-block;
+            background: #1f2327;
+            border: 1px solid #3a3f44;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #c0c3c9;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            cursor: default;
+            transition: 0.2s;
+        }
+
+        .action:hover {
+            background: #2a2e32;
+            border-color: #d44c2f;
+            color: #ffffff;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.65rem;
+            text-align: center;
+            color: #6e7178;
+            border-top: 1px solid #202428;
+            padding-top: 1.2rem;
+        }
+
+        @media (max-width: 550px) {
+            .maintenance-card {
+                padding: 1.8rem 1.5rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .gear1, .gear2, .gear3, .gear4, .gear5, .gear6 {
+                opacity: 0.5;
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые шестерёнки (не пересекаются) -->
+    <div class="gears-bg">
+        <div class="gear gear1"><div class="gear-teeth"></div></div>
+        <div class="gear gear2"><div class="gear-teeth"></div></div>
+        <div class="gear gear3"><div class="gear-teeth"></div></div>
+        <div class="gear gear4"><div class="gear-teeth"></div></div>
+        <div class="gear gear5"><div class="gear-teeth"></div></div>
+        <div class="gear gear6"><div class="gear-teeth"></div></div>
+    </div>
+
+    <div class="maintenance-card">
+        <div class="status-bar">
+            <div class="status-light"></div>
+            <div class="status-text">СЕРВЕР В РЕЖИМЕ ОБСЛУЖИВАНИЯ</div>
+        </div>
+
+        <h1>Технические работы</h1>
+        <div class="message">
+            В данный момент сайт временно недоступен. Команда проводит плановое обновление инфраструктуры и оптимизацию системы.
+        </div>
+        <div class="secondary">
+            Ожидайте завершения работ в ближайшее время. Приносим извинения за временные неудобства.
+        </div>
+
+        <div class="tech-block">
+            <p>🔧 <strong>Текущие задачи:</strong></p>
+            <p>• Обновление серверного ПО</p>
+            <p>• Оптимизация баз данных</p>
+            <p>• Проверка каналов связи</p>
+            <div class="code-line">[STATUS] maintenance_window active — ETA: ~45 min</div>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="action">ОБНОВЛЕНИЕ В ПРОЦЕССЕ</div>
+
+        <div class="footer-note">
+            MIXUN PRODUCTS © 2026 — все системы проходят проверку
+        </div>
+    </div>
+</body>
+</html>
